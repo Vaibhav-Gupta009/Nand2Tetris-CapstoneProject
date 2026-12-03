@@ -1,15 +1,16 @@
-// Box.asm (K=44)
-// Box starts at row 44 (address 17792)
-// Width: 16 pixels (1 word)
+
+// Box.asm (K=09)
+// Starting row: 9
+// Starting address: 16672
+// Width: 16 pixels
 // Height: 20 rows
 
 (MAIN)
 @KBD
 D=M
 @SET_BLACK
-D;JNE      // If any key is pressed, jump to SET_BLACK
+D;JNE
 
-// If no key, fill = 0 (white)
 @0
 D=A
 @fill
@@ -18,45 +19,39 @@ M=D
 0;JMP
 
 (SET_BLACK)
-// If key pressed, fill = -1 (black)
 @1
 D=-A
 @fill
 M=D
 
 (DRAW)
-// Set starting address (Row 44 = 16384 + 32*44 = 17792)
-@17792
+@16672
 D=A
 @ptr
 M=D
 
-// Set row counter to 20
 @20
 D=A
 @row_count
 M=D
 
 (DRAW_ROW)
-// Draw one word (16 pixels wide)
 @fill
 D=M
 @ptr
 A=M
-M=D        // Write to screen memory
+M=D
 
-// Move pointer to the next row (+32)
 @32
 D=A
 @ptr
-M=M+D
+M=D+M
 
-// Decrement row counter
 @row_count
 M=M-1
 D=M
 @DRAW_ROW
-D;JGT      // If row_count > 0, draw next row
+D;JGT
 
 @MAIN
 0;JMP
